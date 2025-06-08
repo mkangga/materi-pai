@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jelajah Makna: PAI Kelas 10 Semester 2 (Lengkap)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony -->
+    <!-- Application Structure Plan: Desain aplikasi ini menggunakan pendekatan hub tematik, bukan urutan bab linear. Struktur ini dipilih untuk meningkatkan keterlibatan siswa dan memungkinkan eksplorasi non-linear. Pengguna disambut dengan pengantar visual, kemudian dapat menavigasi ke lima area konten utama: 'Menjaga Diri', 'Hubungan dengan Allah', 'Cermin Akhlak', 'Prinsip Hidup', dan 'Jejak Para Wali'. Setiap hub menggunakan elemen interaktif (kartu, tab, diagram, dan bagan) untuk menyajikan informasi dalam potongan yang mudah dicerna, mendorong eksplorasi aktif daripada membaca pasif. Alur ini lebih cocok untuk audiens remaja digital-native, mengubah materi pelajaran menjadi perjalanan penemuan yang menarik. -->
+    <!-- Visualization & Content Choices: 
+        - Intro: Teks sambutan yang menarik secara visual untuk menetapkan nada.
+        - Bab 6 (Menjaga Kehormatan): Goal: Inform, Warn. Method: Kartu interaktif yang dapat diklik untuk 'Dampak Zina' & 'Benteng Diri'. Interaction: Klik untuk mengungkapkan detail. Justification: Memecah teks padat menjadi segmen yang dapat dikelola, meningkatkan retensi. Library: HTML/Tailwind.
+        - Bab 7 (Cinta Ilahi): Goal: Explain Relationships. Method: Bagan Donat Chart.js untuk memvisualisasikan 'Harmoni Iman' (Mahabbah, Khauf, Raja', Tawakal). Interaction: Tombol di bawah bagan memperbarui blok teks dengan penjelasan mendalam. Justification: Merepresentasikan konsep spiritual yang kompleks secara visual untuk pemahaman yang lebih baik. Library: Chart.js.
+        - Bab 8 (Akhlak): Goal: Compare & Contrast. Method: Tata letak dua kolom untuk Akhlak Mahmudah vs. Mazmumah. Interaction: Kartu yang dapat diklik di setiap sisi menampilkan detail. Justification: Perbandingan langsung adalah alat bantu belajar yang kuat. Library: HTML/Tailwind.
+        - Bab 9 (Al-Kulliyatu Al-Khamsah): Goal: Organize Hierarchy. Method: Diagram piramida interaktif yang dibangun dengan HTML/Tailwind. Interaction: Mengklik setiap level piramida akan menampilkan konten terkait. Justification: Secara efektif mengkomunikasikan urutan prioritas prinsip. Library: HTML/Tailwind.
+        - Bab 10 (Wali Songo): Goal: Inform & Compare. Method: Bagan Batang Chart.js yang membandingkan metode dakwah dan kisi kartu interaktif untuk wali-wali kunci. Interaction: Mengklik kartu akan mengungkapkan biografi singkat dan metode mereka. Justification: Memberikan gambaran umum strategis dan penyelaman mendalam pada masing-masing tokoh. Library: Chart.js.
+        - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. 
+    -->
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FDFBF5; }
+        .chart-container { position: relative; width: 100%; max-width: 450px; margin-left: auto; margin-right: auto; height: 300px; max-height: 350px; }
+        .chart-container-bar { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 350px; max-h-96; }
+        .nav-link { transition: color 0.3s, border-bottom-color 0.3s; }
+        .nav-link:hover, .nav-link.active { color: #6A8D73; border-bottom-color: #6A8D73; }
+        .card { transition: transform 0.3s, box-shadow 0.3s; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+        .tab-button.active { background-color: #88AB8E; color: #FFFFFF; }
+        .pyramid-level { cursor: pointer; transition: background-color 0.3s; }
+        .pyramid-level:hover, .pyramid-level.active { background-color: #A8C5D0; }
+        .wali-card.active { border: 2px solid #D4A59A; transform: scale(1.05); }
+        .detail-card {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-[#F8F4E8] text-[#4A4A4A] antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold text-[#6A8D73]">Jelajah Makna PAI</h1>
+            <div class="hidden md:flex space-x-6">
+                <a href="#intro" class="nav-link text-gray-600 font-semibold border-b-2 border-transparent pb-1">Beranda</a>
+                <a href="#bab6" class="nav-link text-gray-600 font-semibold border-b-2 border-transparent pb-1">Menjaga Diri</a>
+                <a href="#bab7" class="nav-link text-gray-600 font-semibold border-b-2 border-transparent pb-1">Cinta Ilahi</a>
+                <a href="#bab8" class="nav-link text-gray-600 font-semibold border-b-2 border-transparent pb-1">Cermin Akhlak</a>
+                <a href="#bab9" class="nav-link text-gray-600 font-semibold border-b-2 border-transparent pb-1">Prinsip Hidup</a>
+                <a href="#bab10" class="nav-link text-gray-600 font-semibold border-b-2 border-transparent pb-1">Jejak Wali</a>
+            </div>
+            <div class="md:hidden">
+                <select id="mobile-nav" class="bg-white border border-gray-300 rounded-md px-3 py-2">
+                    <option value="#intro">Beranda</option>
+                    <option value="#bab6">Menjaga Diri</option>
+                    <option value="#bab7">Cinta Ilahi</option>
+                    <option value="#bab8">Cermin Akhlak</option>
+                    <option value="#bab9">Prinsip Hidup</option>
+                    <option value="#bab10">Jejak Wali</option>
+                </select>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-8 md:py-12">
+
+        <!-- Section: Intro -->
+        <section id="intro" class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-[#4A4A4A] mb-4">Selamat Datang di Semester Baru!</h2>
+            <p class="max-w-3xl mx-auto text-gray-600">
+                Assalamu'alaikum! Mari kita lanjutkan petualangan iman di semester ini. PAI bukan sekadar hafalan, tapi kompas untuk membentuk karakter mulia dan menjalani hidup yang lebih berarti. Di sini, kita akan menjelajahi 5 tema utama yang relevan dengan kehidupan remajamu, disajikan secara interaktif agar belajar menjadi lebih menyenangkan dan bermakna. Siapkan diri, buka pikiran dan hati, mari kita mulai!
+            </p>
+        </section>
+
+        <!-- Section: Bab 6 -->
+        <section id="bab6" class="mb-16 scroll-mt-20">
+            <div class="text-center mb-8">
+                <h3 class="text-3xl font-bold text-[#6A8D73]">Bab 6: Menjaga Mahkota Kehormatan</h3>
+                <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Bab ini mengajak kita untuk memahami pentingnya menjaga diri dari pergaulan bebas dan zina. Mengetahui batasan dalam Islam adalah kunci untuk membentengi diri dan menjaga martabat.</p>
+            </div>
+            <div class="space-y-6">
+                <div class="card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleDetail(this)">
+                    <h4 class="font-bold text-xl mb-2 text-[#D4A59A]">Memahami Batasan: Zina & Pergaulan Bebas <span class="float-right text-sm">▼</span></h4>
+                    <div class="detail-card text-gray-600 space-y-3">
+                        <p><strong>Pergaulan Bebas:</strong> Interaksi sosial tanpa terikat aturan agama dan norma kesopanan, baik di dunia nyata maupun maya, yang rentan menjurus pada perilaku berisiko.</p>
+                        <p><strong>Zina:</strong> Hubungan seksual di luar pernikahan sah. Dibedakan menjadi dua:</p>
+                        <ul class="list-disc list-inside ml-4">
+                            <li><strong>Zina Muhshan:</strong> Dilakukan oleh orang yang sudah atau pernah menikah (suami, istri, duda, janda). Hukumannya adalah rajam.</li>
+                            <li><strong>Zina Ghairu Muhshan:</strong> Dilakukan oleh orang yang belum pernah menikah (perjaka atau gadis). Hukumannya adalah dera 100 kali.</li>
+                        </ul>
+                        <p class="mt-2">Allah berfirman dalam Q.S. Al-Isra' [17]: 32, <em>"Dan janganlah kamu mendekati zina; (zina) itu sungguh suatu perbuatan keji (fāḥisyah), dan suatu jalan yang buruk."</em> Frasa 'mendekati zina' menunjukkan larangan mencakup segala pintu menuju zina, seperti khalwat (berduaan), pandangan syahwat, dan sentuhan tidak halal.</p>
+                    </div>
+                </div>
+                <div class="card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleDetail(this)">
+                    <h4 class="font-bold text-xl mb-2 text-[#D4A59A]">Dampak Buruk Zina <span class="float-right text-sm">▼</span></h4>
+                    <div class="detail-card text-gray-600 space-y-2">
+                        <p><strong>Dampak Duniawi:</strong></p>
+                        <ul class="list-disc list-inside ml-4">
+                            <li><strong>Kesehatan:</strong> Risiko tinggi Penyakit Menular Seksual (HIV/AIDS, sifilis, dll).</li>
+                            <li><strong>Psikologis:</strong> Perasaan bersalah, depresi, cemas, dan kehilangan harga diri.</li>
+                            <li><strong>Sosial:</strong> Merusak kehormatan diri & keluarga, mengaburkan nasab (garis keturunan), memicu aborsi, dan bisa berujung putus sekolah.</li>
+                        </ul>
+                        <p class="mt-2"><strong>Dampak di Akhirat:</strong></p>
+                         <ul class="list-disc list-inside ml-4">
+                            <li>Mendapat murka Allah Swt. dan hisab yang berat.</li>
+                            <li>Diancam dengan siksa neraka yang amat pedih.</li>
+                        </ul>
+                    </div>
+                </div>
+                 <div class="card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleDetail(this)">
+                    <h4 class="font-bold text-xl mb-2 text-[#D4A59A]">Benteng Diri Remaja Muslim <span class="float-right text-sm">▼</span></h4>
+                    <div class="detail-card text-gray-600 space-y-2">
+                        <ul class="list-disc list-inside ml-4">
+                            <li><strong>Perkuat Iman:</strong> Rajin beribadah (shalat, puasa) dan belajar agama.</li>
+                            <li><strong>Jaga Pandangan (Ghadhdhul Bashar):</strong> Hindari melihat hal yang haram dan membangkitkan syahwat.</li>
+                            <li><strong>Menutup Aurat:</strong> Berpakaian sopan sesuai syariat sebagai pelindung kehormatan.</li>
+                            <li><strong>Pilih Teman Saleh:</strong> Lingkungan baik membawa pengaruh positif.</li>
+                            <li><strong>Hindari Khalwat:</strong> Jangan berduaan dengan non-mahram di tempat sepi.</li>
+                            <li><strong>Sibukkan Diri:</strong> Isi waktu dengan kegiatan positif (hobi, olahraga, organisasi).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleDetail(this)">
+                    <h4 class="font-bold text-xl mb-2 text-[#D4A59A]">Kisah Teladan Nabi Yusuf A.S. <span class="float-right text-sm">▼</span></h4>
+                    <div class="detail-card text-gray-600 space-y-2">
+                        <p>Dalam Q.S. Yusuf, dikisahkan bagaimana Nabi Yusuf A.S. digoda oleh Zulaikha. Meski dalam situasi sulit, beliau menolak dengan tegas dan berkata, <em>"Aku berlindung kepada Allah..."</em> (Q.S. Yusuf: 23).</p>
+                        <p>Beliau lebih memilih dipenjara daripada harus berbuat maksiat. Kisah ini mengajarkan kita tentang:
+                        <ul class="list-disc list-inside ml-4">
+                            <li>Kekuatan iman sebagai benteng utama.</li>
+                            <li>Pentingnya selalu memohon perlindungan Allah.</li>
+                            <li>Memilih jalan sulit demi kebenaran, karena kehormatan lebih berharga daripada kesenangan sesaat.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Bab 7 -->
+        <section id="bab7" class="mb-16 scroll-mt-20">
+            <div class="text-center mb-8">
+                <h3 class="text-3xl font-bold text-[#6A8D73]">Bab 7: Menggapai Cinta Ilahi</h3>
+                <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Mari bangun hubungan yang lebih erat dengan Sang Pencipta melalui empat pilar spiritual: Mahabbah (cinta), Khauf (takut), Raja' (harap), dan Tawakal (berserah diri).</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h4 class="font-bold text-xl mb-4 text-center">Harmoni Iman dalam Hati</h4>
+                        <div class="chart-container">
+                            <canvas id="harmoniImanChart"></canvas>
+                        </div>
+                        <div class="flex justify-center space-x-2 mt-4 flex-wrap gap-2">
+                            <button class="tab-button bg-gray-200 px-4 py-2 rounded-md text-sm" data-content="mahabbah">Mahabbah</button>
+                            <button class="tab-button bg-gray-200 px-4 py-2 rounded-md text-sm" data-content="khauf">Khauf</button>
+                            <button class="tab-button bg-gray-200 px-4 py-2 rounded-md text-sm" data-content="raja">Raja'</button>
+                            <button class="tab-button bg-gray-200 px-4 py-2 rounded-md text-sm" data-content="tawakal">Tawakal</button>
+                        </div>
+                    </div>
+                    <div id="bab7-content" class="text-gray-600">
+                        <h5 id="bab7-title" class="font-bold text-lg mb-2 text-[#D4A59A]">Pilih pilar untuk dijelajahi.</h5>
+                        <p id="bab7-description" class="text-sm">Klik tombol di samping untuk melihat penjelasan dari setiap pilar spiritual. Memahami keempatnya secara seimbang akan menuntun pada iman yang kokoh dan hidup yang lebih terarah. Khauf dan Raja' ibarat dua sayap yang harus seimbang agar kita bisa terbang menuju ridha-Nya.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Bab 8 -->
+        <section id="bab8" class="mb-16 scroll-mt-20">
+            <div class="text-center mb-8">
+                 <h3 class="text-3xl font-bold text-[#6A8D73]">Bab 8: Cermin Diri Akhlak Mulia</h3>
+                 <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Akhlak adalah cerminan iman. Rasulullah SAW bersabda, "Sesungguhnya aku diutus hanya untuk menyempurnakan kemuliaan akhlak." Mari hiasi diri dengan akhlak terpuji (Mahmudah) dan jauhi yang tercela (Mazmumah).</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="font-bold text-2xl mb-4 text-center text-green-600">Akhlak Mahmudah (Terpuji)</h4>
+                    <div class="space-y-4">
+                        <div class="card p-4 rounded-lg bg-green-50 cursor-pointer" onclick="toggleDetail(this)">
+                            <h5 class="font-semibold">Sabar <span class="float-right text-sm">▼</span></h5>
+                            <div class="detail-card text-sm text-gray-600 mt-1">Kemampuan menahan diri dari kesulitan, amarah, dan konsisten dalam taat. Contoh: Tekun belajar meski sulit, tidak mudah marah saat diejek.</div>
+                        </div>
+                        <div class="card p-4 rounded-lg bg-green-50 cursor-pointer" onclick="toggleDetail(this)">
+                            <h5 class="font-semibold">Syukur <span class="float-right text-sm">▼</span></h5>
+                            <div class="detail-card text-sm text-gray-600 mt-1">Mengakui nikmat Allah dengan hati, lisan ("Alhamdulillah"), dan perbuatan (menggunakan nikmat untuk kebaikan). Contoh: Menggunakan waktu untuk hal positif.</div>
+                        </div>
+                        <div class="card p-4 rounded-lg bg-green-50 cursor-pointer" onclick="toggleDetail(this)">
+                            <h5 class="font-semibold">Tawadhu (Rendah Hati) <span class="float-right text-sm">▼</span></h5>
+                             <div class="detail-card text-sm text-gray-600 mt-1">Sikap tidak sombong meski punya kelebihan. Sadar semua dari Allah. Contoh: Tidak pamer, mau berteman dengan siapa saja.</div>
+                        </div>
+                        <div class="card p-4 rounded-lg bg-green-50 cursor-pointer" onclick="toggleDetail(this)">
+                            <h5 class="font-semibold">Husnuzhan (Berbaik Sangka) <span class="float-right text-sm">▼</span></h5>
+                             <div class="detail-card text-sm text-gray-600 mt-1">Berprasangka baik kepada Allah, diri sendiri, dan orang lain. Contoh: Yakin ada hikmah di balik musibah, tidak mudah menuduh teman.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="font-bold text-2xl mb-4 text-center text-red-600">Akhlak Mazmumah (Tercela)</h4>
+                    <div class="space-y-4">
+                        <div class="card p-4 rounded-lg bg-red-50 cursor-pointer" onclick="toggleDetail(this)">
+                            <h5 class="font-semibold">Ghadab (Marah) <span class="float-right text-sm">▼</span></h5>
+                            <div class="detail-card text-sm text-gray-600 mt-1">Marah yang tidak terkendali. Cara kendalikan: Baca ta'awudz, ubah posisi (berdiri ke duduk/berbaring), diam, atau berwudhu.</div>
+                        </div>
+                        <div class="card p-4 rounded-lg bg-red-50 cursor-pointer" onclick="toggleDetail(this)">
+                            <h5 class="font-semibold">Hasad (Dengki) <span class="float-right text-sm">▼</span></h5>
+                            <div class="detail-card text-sm text-gray-600 mt-1">Benci melihat orang lain bahagia & berharap nikmatnya hilang. Ini menghapus amal baik. Cara hindari: Perbanyak syukur, doakan kebaikan untuk orang lain.</div>
+                        </div>
+                        <div class="card p-4 rounded-lg bg-red-50 cursor-pointer" onclick="toggleDetail(this)">
+                            <h5 class="font-semibold">Namimah (Adu Domba) <span class="float-right text-sm">▼</span></h5>
+                            <div class="detail-card text-sm text-gray-600 mt-1">Menyebar berita untuk merusak hubungan. Cara hindari: Jaga lisan, lakukan tabayyun (klarifikasi).</div>
+                        </div>
+                         <div class="card p-4 rounded-lg bg-red-50 cursor-pointer" onclick="toggleDetail(this)">
+                            <h5 class="font-semibold">Ghibah (Menggunjing) <span class="float-right text-sm">▼</span></h5>
+                            <div class="detail-card text-sm text-gray-600 mt-1">Membicarakan keburukan orang lain di belakangnya, meski itu benar. Dosa besar yang diibaratkan memakan bangkai saudara sendiri.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Bab 9 -->
+        <section id="bab9" class="mb-16 scroll-mt-20">
+            <div class="text-center mb-8">
+                <h3 class="text-3xl font-bold text-[#6A8D73]">Bab 9: Lima Pilar Kehidupan Islam</h3>
+                <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Islam hadir untuk menjaga kemaslahatan hidup. Pahami lima pilar penjagaan (*Al-Kulliyatu Al-Khamsah*) yang menjadi tujuan utama syariat (*Maqashid Syari'ah*). Ini adalah fondasi kehidupan yang aman, adil, dan sejahtera.</p>
+            </div>
+             <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="grid lg:grid-cols-2 gap-8 items-center">
+                    <div id="kulliyatul-khamsah" class="flex flex-col-reverse items-center space-y-reverse space-y-2">
+                        <div class="pyramid-level w-full md:w-11/12 lg:w-full text-center p-4 bg-gray-100 rounded-lg" data-content="mal">
+                            <span class="font-bold">5. Menjaga Harta (Hifzhu Al-Mal)</span>
+                        </div>
+                        <div class="pyramid-level w-full md:w-10/12 lg:w-11/12 text-center p-4 bg-gray-100 rounded-lg" data-content="nasl">
+                            <span class="font-bold">4. Menjaga Keturunan (Hifzhu An-Nasl)</span>
+                        </div>
+                        <div class="pyramid-level w-full md:w-9/12 lg:w-10/12 text-center p-4 bg-gray-100 rounded-lg" data-content="aql">
+                            <span class="font-bold">3. Menjaga Akal (Hifzhu Al-'Aql)</span>
+                        </div>
+                        <div class="pyramid-level w-full md:w-8/12 lg:w-9/12 text-center p-4 bg-gray-100 rounded-lg" data-content="nafs">
+                            <span class="font-bold">2. Menjaga Jiwa (Hifzhu An-Nafs)</span>
+                        </div>
+                        <div class="pyramid-level active w-full md:w-7/12 lg:w-8/12 text-center p-4 bg-[#A8C5D0] rounded-lg" data-content="din">
+                            <span class="font-bold">1. Menjaga Agama (Hifzhu Ad-Din)</span>
+                        </div>
+                    </div>
+                     <div id="bab9-content" class="mt-6 lg:mt-0 text-gray-600">
+                        <h5 id="bab9-title" class="font-bold text-lg mb-2 text-[#A8C5D0]"></h5>
+                        <p id="bab9-description" class="text-sm"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Bab 10 -->
+        <section id="bab10" class="scroll-mt-20">
+            <div class="text-center mb-8">
+                 <h3 class="text-3xl font-bold text-[#6A8D73]">Bab 10: Jejak Dakwah Para Wali</h3>
+                 <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Mari kita teladani jejak para pelita Nusantara, Wali Songo. Pelajari strategi dakwah mereka yang cerdas, kreatif, dan penuh toleransi. Semangat mereka sangat relevan untuk kita terapkan dalam menyebarkan kebaikan di zaman sekarang.</p>
+            </div>
+             <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                <h4 class="font-bold text-xl mb-4 text-center">Perbandingan Metode Dakwah Wali Songo</h4>
+                <div class="chart-container-bar">
+                    <canvas id="waliSongoChart"></canvas>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <div class="wali-card card bg-white p-3 rounded-lg shadow-sm cursor-pointer" data-wali="gresik"><h5 class="font-bold text-base text-center">Sunan Gresik</h5></div>
+                <div class="wali-card card bg-white p-3 rounded-lg shadow-sm cursor-pointer" data-wali="ampel"><h5 class="font-bold text-base text-center">Sunan Ampel</h5></div>
+                <div class="wali-card card bg-white p-3 rounded-lg shadow-sm cursor-pointer" data-wali="bonang"><h5 class="font-bold text-base text-center">Sunan Bonang</h5></div>
+                <div class="wali-card card bg-white p-3 rounded-lg shadow-sm cursor-pointer" data-wali="drajat"><h5 class="font-bold text-base text-center">Sunan Drajat</h5></div>
+                <div class="wali-card card bg-white p-3 rounded-lg shadow-sm cursor-pointer" data-wali="kudus"><h5 class="font-bold text-base text-center">Sunan Kudus</h5></div>
+                <div class="wali-card card bg-white p-3 rounded-lg shadow-sm cursor-pointer" data-wali="giri"><h5 class="font-bold text-base text-center">Sunan Giri</h5></div>
+                <div class="wali-card card bg-white p-3 rounded-lg shadow-sm cursor-pointer" data-wali="kalijaga"><h5 class="font-bold text-base text-center">Sunan Kalijaga</h5></div>
+                <div class="wali-card card bg-white p-3 rounded-lg shadow-sm cursor-pointer" data-wali="muria"><h5 class="font-bold text-base text-center">Sunan Muria</h5></div>
+                <div class="wali-card card bg-white p-3 rounded-lg shadow-sm cursor-pointer" data-wali="gunungjati"><h5 class="font-bold text-base text-center">Sunan Gunung Jati</h5></div>
+            </div>
+            <div id="wali-content" class="mt-6 bg-white p-6 rounded-lg shadow-md hidden">
+                <h5 id="wali-title" class="font-bold text-xl mb-2 text-[#D4A59A]"></h5>
+                <p id="wali-description" class="text-gray-600 text-sm"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-8 border-t border-gray-200 mt-16">
+        <p class="text-gray-500">Teruslah Belajar, Berakhlak, dan Berkontribusi. Semoga bermanfaat.</p>
+        <p class="text-xs text-gray-400 mt-2">Aplikasi Interaktif PAI Kelas 10 © 2025</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            const dataBab7 = {
+                mahabbah: {
+                    title: "Mahabbah (Cinta Sejati)",
+                    description: "Kecenderungan hati yang mendorong ketaatan, rindu bertemu Allah, dan rela berkorban demi ridha-Nya. Bukti cinta sejati adalah mengikuti ajaran Rasulullah SAW (Q.S. Ali Imran: 31). Cara menumbuhkannya: kenali Asmaul Husna, tadabbur Al-Qur'an & alam, serta perbanyak dzikir."
+                },
+                khauf: {
+                    title: "Khauf (Takut Positif)",
+                    description: "Rasa takut akan keagungan dan azab Allah yang mendorong kita menjauhi larangan-Nya. Ini bukan takut yang membuat putus asa, melainkan takut yang membimbing ke arah kebaikan dan kehati-hatian. Cara menumbuhkannya: ingat kematian dan akhirat, sadari pengawasan Allah."
+                },
+                raja: {
+                    title: "Raja' (Harapan Optimis)",
+                    description: "Sikap optimis dan penuh harap akan rahmat, ampunan, dan karunia Allah. Raja' memotivasi kita untuk terus berbuat baik dan tidak pernah putus asa dari rahmat-Nya, bahkan setelah berbuat dosa. Cara menumbuhkannya: perbanyak syukur, pelajari ayat-ayat rahmat, dan selalu husnuzhan."
+                },
+                tawakal: {
+                    title: "Tawakal (Berserah Diri Total)",
+                    description: "Menyerahkan hasil akhir kepada Allah setelah berusaha (ikhtiar) secara maksimal. Ini adalah keyakinan penuh bahwa Allah adalah sebaik-baik penentu. Contoh: belajar giat (ikhtiar), lalu berdoa dan menyerahkan hasil ujian pada Allah. Tawakal menghilangkan kecemasan."
+                }
+            };
+            
+            const dataBab9 = {
+                din: {
+                    title: "1. Menjaga Agama (Hifzhu Ad-Din)",
+                    description: "Prioritas utama. Caranya dengan melaksanakan Rukun Islam, belajar agama, dan menjauhi syirik serta bid'ah. Bagi remaja, ini berarti rajin shalat, berpuasa, dan tidak ikut paham yang merusak iman. Agama adalah kompas hidup di dunia dan penentu nasib di akhirat."
+                },
+                nafs: {
+                    title: "2. Menjaga Jiwa (Hifzhu An-Nafs)",
+                    description: "Melindungi hak untuk hidup. Caranya dengan makan makanan halal, menjaga kesehatan, dan tidak melakukan hal berbahaya seperti narkoba, tawuran, atau bunuh diri. Termasuk di dalamnya adalah menjaga kesehatan mental dari stres dan depresi."
+                },
+                aql: {
+                    title: "3. Menjaga Akal (Hifzhu Al-'Aql)",
+                    description: "Melindungi anugerah berpikir. Caranya dengan rajin belajar, berpikir kritis, dan menjauhi segala yang merusak akal seperti miras dan narkoba. Di era digital, ini juga berarti menyaring berita hoax dan menggunakan internet untuk hal positif."
+                },
+                nasl: {
+                    title: "4. Menjaga Keturunan (Hifzhu An-Nasl)",
+                    description: "Melestarikan generasi penerus yang terhormat. Caranya dengan menjauhi zina dan pergaulan bebas, serta memahami pentingnya pernikahan yang sah untuk membangun keluarga yang sakinah, mawaddah, wa rahmah di masa depan."
+                },
+                mal: {
+                    title: "5. Menjaga Harta (Hifzhu Al-Mal)",
+                    description: "Amanah dalam kepemilikan dan penggunaan harta. Caranya dengan mencari rezeki halal, tidak boros, tidak mencuri, menghindari judi (termasuk judi online), serta jujur dalam transaksi. Bagi remaja, ini berarti belajar hemat dan tidak konsumtif."
+                }
+            };
+            
+            const dataWali = {
+                gresik: {
+                    title: "Sunan Gresik (Maulana Malik Ibrahim)",
+                    description: "Wali paling awal, berdakwah dengan pendekatan merakyat melalui perdagangan, pengobatan gratis, dan mengajarkan teknik pertanian. Beliau menghapus sistem kasta dan mendirikan pesantren sebagai pusat pendidikan."
+                },
+                ampel: {
+                    title: "Sunan Ampel (Raden Rahmat)",
+                    description: "Dikenal sebagai pendidik dan perencana dakwah. Mendirikan Pesantren Ampel Denta sebagai pusat kaderisasi dai. Ajarannya yang terkenal adalah 'Moh Limo' (5M: tidak main judi, tidak minum, tidak mencuri, tidak candu, tidak zina)."
+                },
+                bonang: {
+                    title: "Sunan Bonang (Makdum Ibrahim)",
+                    description: "Putra Sunan Ampel, ia adalah seniman dakwah yang menggunakan gamelan, terutama bonang, untuk menarik massa. Ia menciptakan tembang-tembang macapat bernafaskan Islam, seperti Tombo Ati."
+                },
+                 drajat: {
+                    title: "Sunan Drajat (Raden Qasim)",
+                    description: "Juga putra Sunan Ampel, fokus pada dakwah sosial dan kedermawanan. Ajarannya diringkas dalam 'Pangkur': berikan tongkat pada yang buta, berikan makan pada yang lapar, berikan pakaian pada yang telanjang, berikan teduh pada yang kehujanan."
+                },
+                kudus: {
+                    title: "Sunan Kudus (Ja'far Shadiq)",
+                    description: "Panglima perang dan ahli fiqih yang sangat toleran. Ia melarang penyembelihan sapi untuk menghormati umat Hindu. Arsitektur Masjid Menara Kudus adalah bukti akulturasi budaya Hindu-Islam yang harmonis."
+                },
+                 giri: {
+                    title: "Sunan Giri (Raden Paku)",
+                    description: "Mendirikan Pesantren Giri Kedaton yang menjadi pusat politik dan keagamaan berpengaruh di Jawa. Ia juga menciptakan permainan anak-anak bernuansa Islami seperti Jelungan dan Cublak-cublak Suweng."
+                },
+                kalijaga: {
+                    title: "Sunan Kalijaga (Raden Said)",
+                    description: "Sangat piawai menggunakan media seni dan budaya. Berdakwah melalui wayang kulit yang disisipi nilai Islam, tembang (Lir-Ilir), dan gamelan. Ia melakukan akulturasi budaya dengan mengubah sesaji menjadi tradisi slametan."
+                },
+                muria: {
+                    title: "Sunan Muria (Raden Umar Said)",
+                    description: "Putra Sunan Kalijaga, ia memilih berdakwah di daerah pelosok dan pegunungan. Metodenya mirip ayahnya, menggunakan pendekatan budaya yang halus dan mempertahankan kesenian gamelan serta wayang."
+                },
+                gunungjati: {
+                    title: "Sunan Gunung Jati (Syarif Hidayatullah)",
+                    description: "Satu-satunya wali yang menjadi kepala pemerintahan (Sultan). Berdakwah di Jawa Barat, mendirikan Kesultanan Cirebon dan Banten. Ia menyebarkan Islam melalui jalur politik dan memperkuat hubungan dengan Timur Tengah."
+                }
+            };
+            
+            window.toggleDetail = function(element) {
+                const detailCard = element.querySelector('.detail-card');
+                const icon = element.querySelector('span');
+                if (detailCard.style.maxHeight) {
+                    detailCard.style.maxHeight = null;
+                    icon.innerHTML = '▼';
+                } else {
+                    detailCard.style.maxHeight = detailCard.scrollHeight + "px";
+                    icon.innerHTML = '▲';
+                }
+            }
+
+
+            // Bab 7 Chart & Interactivity
+            const ctxHarmoni = document.getElementById('harmoniImanChart').getContext('2d');
+            const harmoniImanChart = new Chart(ctxHarmoni, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Khauf (Takut)', 'Raja\' (Harap)', 'Tawakal (Dasar)', 'Mahabbah (Inti)'],
+                    datasets: [{
+                        label: 'Harmoni Iman',
+                        data: [25, 25, 25, 25],
+                        backgroundColor: ['#A8C5D0', '#D4A59A', '#EAE0C7', '#88AB8E'],
+                        borderColor: '#FFFFFF',
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: (c) => c.label } } }
+                }
+            });
+
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const contentKey = this.dataset.content;
+                    document.getElementById('bab7-title').innerText = dataBab7[contentKey].title;
+                    document.getElementById('bab7-description').innerText = dataBab7[contentKey].description;
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Bab 9 Interactivity
+            const pyramidLevels = document.querySelectorAll('.pyramid-level');
+            const bab9Title = document.getElementById('bab9-title');
+            const bab9Description = document.getElementById('bab9-description');
+            
+            function updateBab9Content(key) {
+                 bab9Title.innerText = dataBab9[key].title;
+                 bab9Description.innerText = dataBab9[key].description;
+            }
+
+            pyramidLevels.forEach(level => {
+                level.addEventListener('click', function(){
+                    const contentKey = this.dataset.content;
+                    updateBab9Content(contentKey);
+                    pyramidLevels.forEach(lvl => lvl.classList.remove('active', 'bg-[#A8C5D0]'));
+                    this.classList.add('active', 'bg-[#A8C5D0]');
+                });
+            });
+            // Initial load for Bab 9
+            updateBab9Content('din');
+
+
+            // Bab 10 Chart & Interactivity
+            const ctxWali = document.getElementById('waliSongoChart').getContext('2d');
+            const waliSongoChart = new Chart(ctxWali, {
+                type: 'bar',
+                data: {
+                    labels: ['Seni & Budaya', 'Pendidikan', 'Perdagangan & Sosial', 'Politik & Pemerintahan'],
+                    datasets: [{
+                        label: 'Frekuensi Penggunaan Metode Dakwah',
+                        data: [8, 7, 5, 3], 
+                        backgroundColor: ['#88AB8E', '#A8C5D0', '#D4A59A', '#EAE0C7'],
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+                    plugins: { legend: { display: false }, title: { display: true, text: 'Strategi Umum Dakwah Wali Songo' } },
+                    scales: { x: { beginAtZero: true } }
+                }
+            });
+
+            const waliCards = document.querySelectorAll('.wali-card');
+            const waliContent = document.getElementById('wali-content');
+            waliCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const contentKey = this.dataset.wali;
+                    document.getElementById('wali-title').innerText = dataWali[contentKey].title;
+                    document.getElementById('wali-description').innerText = dataWali[contentKey].description;
+                    waliContent.classList.remove('hidden');
+                    
+                    waliCards.forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Smooth Scrolling & Active Nav Link
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            window.onscroll = () => {
+                let current = 'intro';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            };
+
+            // Mobile Navigation
+            document.getElementById('mobile-nav').addEventListener('change', function(e) {
+                const target = e.target.value;
+                document.querySelector(target).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
